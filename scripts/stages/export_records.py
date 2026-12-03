@@ -14,6 +14,8 @@ Layout (per group, e.g. iOS/):
     {group}/k/{hh}.json              shard: {key: key record, or 1}
     {group}/p/{hh}.json              shard: {path: path record, or 1}
     {group}/k|p/{hash(name)}.json    a record too large for its shard
+    {group}/stats.json               per-build counts, key changes and topics
+                                     (see stats.py)
 
     key record   {"values": [...], "rows": [[path, valueIndex, ranges], ...]}
     path record  {"pairs": [[key, value], ...],
@@ -47,6 +49,7 @@ from collections import defaultdict
 from pathlib import Path
 
 from stages.plist_xml import encode as encode_plist
+from stages.stats import StatsCollector
 
 FNV_OFFSET = 0xCBF29CE484222325
 FNV_PRIME = 0x100000001B3
@@ -153,6 +156,7 @@ def export_group(conn: sqlite3.Connection, os_list: list[dict], group_out: Path)
 
     build_dir = group_out / "b"
     build_dir.mkdir(parents=True, exist_ok=True)
+    stats = StatsCollector()
 
     for ordinal, os_info in enumerate(builds):
         osid = os_info["id"]
@@ -185,6 +189,9 @@ def export_group(conn: sqlite3.Connection, os_list: list[dict], group_out: Path)
             dump({"paths": sorted(build_paths), "keys": sorted(key_counts.items())}),
             encoding="utf-8",
         )
+        stats.add(len(build_paths), set(key_counts))
+
+    (group_out / "stats.json").write_text(dump(stats.result()), encoding="utf-8")
 
     key_dir = ShardedDir(group_out / "k")
     for key, rows in key_rows.items():
