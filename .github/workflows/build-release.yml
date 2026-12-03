@@ -36,7 +36,13 @@ jobs:
         id: previous
         run: |
           mkdir -p previous
-          gh release download --pattern "ent.db" -D previous 2>/dev/null || true
+          # Releases carry ent.db.zst (~10x smaller); older ones a plain ent.db.
+          gh release download --pattern "ent.db.zst" -D previous 2>/dev/null \
+            || gh release download --pattern "ent.db" -D previous 2>/dev/null \
+            || true
+          if [ -f previous/ent.db.zst ]; then
+            zstd -d -q --long=27 --rm previous/ent.db.zst
+          fi
           if [ -f previous/ent.db ]; then
             echo "found=true" >> "$GITHUB_OUTPUT"
           else
@@ -67,12 +73,13 @@ jobs:
 
           # The database is a release asset (it makes the next build
           # incremental); only the JSON records are served from Pages.
-          mv build-output/ent.db ent.db
+          # Long-range zstd: 1 GB -> ~100 MB in seconds.
+          zstd -q -T0 -9 --long=27 --rm build-output/ent.db -o ent.db.zst
           gh release create "$TAG" \
             --title "Data Build $TAG" \
             --notes "Auto-built from latest data." \
             --latest \
-            ent.db
+            ent.db.zst
         env:
           GH_TOKEN: ${{ github.token }}
 

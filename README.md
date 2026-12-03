@@ -18,7 +18,8 @@ Each version directory contains:
 - `bin/` — XML entitlement files (mirrors Apple's filesystem hierarchy)
 
 The `scripts/` directory contains the build pipeline that converts raw XML
-into a SQLite database (`ent.db`, published as a release asset) and the
+into a SQLite database (`ent.db`, published zstd-compressed as the release
+asset `ent.db.zst`; unpack with `zstd -d --long=27`) and the
 static JSON records the web frontend reads (deployed to GitHub Pages):
 
 | File | Contents |
