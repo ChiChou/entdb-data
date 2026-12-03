@@ -26,12 +26,14 @@ static JSON records the web frontend reads (deployed to GitHub Pages):
 | `groups.json` | Platform groups |
 | `{group}/list.json` | Builds, sorted by version (a build's index is its *ordinal*) |
 | `{group}/b/{version}_{build}.json` | One build's binary paths and keys |
-| `{group}/k/{hash(key)}.json` | One key across all builds: which binaries have it, with which value |
-| `{group}/p/{hash(path)}.json` | One binary across all builds: its entitlements (original XML) |
+| `{group}/k/{hh}.json` | Key records, by name: one key across all builds, which binaries have it, with which value |
+| `{group}/p/{hh}.json` | Path records, by name: one binary across all builds, its entitlements (the original XML, rebuildable byte for byte) |
+| `{group}/k/{hash}.json`, `{group}/p/{hash}.json` | A record over 32 KB, marked `1` in its shard |
 
 Records store inclusive ordinal ranges instead of repeating data per build;
-`hash` is 64-bit FNV-1a of the UTF-8 name (16 hex digits). See
-`scripts/stages/export_records.py`.
+`hash` is 64-bit FNV-1a of the UTF-8 name (16 hex digits) and `hh` its first
+two digits. See `scripts/stages/export_records.py` and
+`scripts/stages/plist_xml.py`.
 
 Build and serve locally:
 
