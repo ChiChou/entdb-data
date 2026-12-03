@@ -2182,7 +2182,7 @@
   {
     "name": "macOS Golden Gate",
     "version": "27.3",
-    "build": "26C5047e",
+    "build": "26C5056a",
     "devices": [
       "Mac13,1",
       "Mac13,2",
