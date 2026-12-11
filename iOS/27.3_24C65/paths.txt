@@ -255,6 +255,7 @@
 /Applications/PassbookUISceneService.app/PassbookUISceneService
 /Applications/PassbookUIService.app/PassbookUIService
 /Applications/PassbookUIService.app/PlugIns/PeerPaymentMessagesExtension.appex/PeerPaymentMessagesExtension
+/Applications/PencilVisualIntelligenceEffectsViewService.app/PencilVisualIntelligenceEffectsViewService
 /Applications/PeopleMessageService.app/Extensions/PeopleLegacyMessageService.appex/PeopleLegacyMessageService
 /Applications/PeopleMessageService.app/PeopleMessageService
 /Applications/PeopleMessageService.app/PlugIns/PeopleMessagesAskToBuy.appex/PeopleMessagesAskToBuy
@@ -2148,7 +2149,6 @@
 /usr/libexec/mediaparserd
 /usr/libexec/mediaplaybackd
 /usr/libexec/mediasetupd
-/usr/libexec/memoryanalyticsd
 /usr/libexec/merchantd
 /usr/libexec/meshnetd
 /usr/libexec/metrickitd
