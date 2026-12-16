@@ -2182,7 +2182,7 @@
   {
     "name": "macOS Golden Gate",
     "version": "27.3",
-    "build": "26C60",
+    "build": "26C62",
     "devices": [
       "Mac13,1",
       "Mac13,2",
@@ -2250,7 +2250,6 @@
       "VirtualMac2,1",
       "iMac21,1",
       "iMac21,2"
-    ],
-    "beta": true
+    ]
   }
 ]
