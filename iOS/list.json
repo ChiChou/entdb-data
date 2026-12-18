@@ -886,5 +886,15 @@
     "devices": [
       "iPhone19,4"
     ]
+  },
+  {
+    "name": "iOS 27.4",
+    "version": "27.4",
+    "build": "24D5036h",
+    "devices": [
+      "iPhone12,3",
+      "iPhone12,5"
+    ],
+    "beta": true
   }
 ]
