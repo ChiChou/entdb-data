@@ -872,14 +872,6 @@
     ]
   },
   {
-    "name": "iOS 18.7.12",
-    "version": "18.7.12",
-    "build": "22H390",
-    "devices": [
-      "iPhone11,8"
-    ]
-  },
-  {
     "name": "iOS 27.4",
     "version": "27.4",
     "build": "24D5036h",
@@ -895,6 +887,14 @@
     "build": "24C101",
     "devices": [
       "iPhone19,4"
+    ]
+  },
+  {
+    "name": "iOS 18.7.13",
+    "version": "18.7.13",
+    "build": "22H401",
+    "devices": [
+      "iPhone11,8"
     ]
   }
 ]
